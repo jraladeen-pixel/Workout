@@ -1,11 +1,11 @@
 {
-  "name": "Workout Log",
-  "short_name": "Workout Log",
+  "name": "My Workouts",
+  "short_name": "Workouts",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#0b1020",
-  "theme_color": "#111827",
+  "background_color": "#050509",
+  "theme_color": "#050509",
   "icons": [
     {
       "src": "icon-192.png",

@@ -3,34 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#111827">
+<meta name="theme-color" content="#050509">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>Workout Log</title>
+<title>My Workouts</title>
 <style>
-:root{color-scheme:dark;--bg:#0b1020;--panel:#151d30;--muted:#9aa8bf;--line:#29354d;--accent:#77d6a5}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f4f7fb;font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom)}
-header{max-width:650px;margin:22px auto 16px}h1{font-size:27px;margin:0 0 5px}.sub{color:var(--muted);font-size:13px}
-main{max-width:650px;margin:auto}.days{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0}
-.day{background:var(--panel);border:1px solid var(--line);color:#cbd5e1;padding:12px 5px;border-radius:12px;font-weight:650}
-.day.active{background:#244333;border-color:var(--accent);color:#fff}
-h2{font-size:20px;margin:20px 0 12px}
-.exercise{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0;display:flex;align-items:center;gap:10px}
-.details{min-width:0;flex:1}.name{font-weight:650;font-size:16px;overflow-wrap:anywhere}
-.weightrow{display:flex;align-items:center;gap:7px;margin-top:10px}
-.weight{font-size:23px;font-weight:750;min-width:38px;display:inline-block;cursor:pointer;border-bottom:1px dashed #8492a8}
-.weight-input{width:90px;background:#0c1425;border:1px solid var(--accent);color:white;border-radius:8px;padding:5px;font-size:20px}
-.unit{background:#26344a;color:#eaf1fa;border:1px solid #41516b;border-radius:8px;padding:6px 9px;font-weight:700}
-.controls{display:flex;gap:6px}.step{width:34px;height:34px;border-radius:9px;border:1px solid #41516b;background:#26344a;color:white;font-size:20px}
-.edit{border:0;background:transparent;color:#9aa8bf;font-size:19px;padding:8px}
-.note{color:var(--muted);font-size:12px;margin:14px 2px}
-.modal{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;padding:20px}.box{background:#172238;border:1px solid var(--line);padding:20px;border-radius:16px;width:min(100%,400px)}
-.box input{width:100%;padding:12px;background:#0b1020;border:1px solid #45536a;color:white;border-radius:9px;font-size:16px;margin:12px 0}
-.actions{display:flex;gap:8px;justify-content:flex-end}.actions button{padding:10px 14px;border-radius:9px;border:0;font-weight:650}.save{background:var(--accent);color:#092014}.cancel{background:#344258;color:white}.delete{background:#793b46;color:white;margin-right:auto}
+:root{color-scheme:dark;--bg:#050509;--panel:#0b0a16;--muted:#a5a1bd;--line:#292044;--purple:#a34cff;--pink:#ff3fae;--cyan:#19e8f4;--blue:#396dff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f7f5ff;font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom)}
+header{max-width:650px;margin:24px auto 18px;display:flex;align-items:center;gap:15px}.brandmark{width:76px;height:76px;object-fit:cover;border-radius:50%;box-shadow:0 0 25px #7024ff88}h1{font-size:28px;margin:0 0 5px;letter-spacing:-.5px}.sub{color:var(--muted);font-size:14px}
+main{max-width:650px;margin:auto}.days{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0}.day{position:relative;min-height:88px;display:flex;align-items:center;gap:14px;text-align:left;background:linear-gradient(110deg,#170b2a,#080b18 78%);border:1px solid #6330a2;color:#fff;padding:13px 15px;border-radius:19px;font-weight:700;font-size:17px;box-shadow:inset 0 0 20px #7724ba22;overflow:hidden}.day:nth-child(2),.day:nth-child(5){background:linear-gradient(110deg,#091d36,#080b18 78%);border-color:#197dcb;box-shadow:inset 0 0 20px #00c9f422}.day:nth-child(3),.day:nth-child(6){border-color:#7443ba}.day:nth-child(4){border-color:#b52d9e}.day.active{outline:2px solid #c65aff;box-shadow:0 0 18px #a23dff77,inset 0 0 24px #8c2bff38}.muscle-icon{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(145deg,#6924b9,#16204b);color:#f18aff;font-size:25px;filter:drop-shadow(0 0 7px #b04cff88)}.day:nth-child(2) .muscle-icon,.day:nth-child(5) .muscle-icon{background:linear-gradient(145deg,#087eae,#171c59);color:#5af5ff}.day-label{flex:1}.day-arrow{font-size:26px;color:#bd70ff;font-weight:400}
+h2{font-size:20px;margin:20px 0 12px;color:#d9c2ff}.exercise{background:linear-gradient(110deg,#100d1e,#090b14);border:1px solid #39265d;border-radius:16px;padding:14px;margin:10px 0;display:flex;align-items:center;gap:10px;box-shadow:inset 0 0 16px #8a39ff0c}.details{min-width:0;flex:1}.name{font-weight:650;font-size:16px;overflow-wrap:anywhere}.weightrow{display:flex;align-items:center;gap:7px;margin-top:10px}.weight{font-size:23px;font-weight:750;min-width:38px;display:inline-block;cursor:pointer;border-bottom:1px dashed #a66bdb}.weight-input{width:90px;background:#0c1425;border:1px solid var(--cyan);color:white;border-radius:8px;padding:5px;font-size:20px}.unit{background:#21163b;color:#eacaff;border:1px solid #7040a4;border-radius:8px;padding:6px 9px;font-weight:700}.controls{display:flex;gap:6px}.step{width:34px;height:34px;border-radius:9px;border:1px solid #6340a0;background:#21163b;color:#f3d9ff;font-size:20px}.edit{border:0;background:transparent;color:#bd9bd9;font-size:19px;padding:8px}.note{color:var(--muted);font-size:12px;margin:14px 2px}
+.modal{position:fixed;inset:0;background:#000c;display:none;align-items:center;justify-content:center;padding:20px}.box{background:#151024;border:1px solid #7541b5;padding:20px;border-radius:16px;width:min(100%,400px)}.box input{width:100%;padding:12px;background:#090812;border:1px solid #7541b5;color:white;border-radius:9px;font-size:16px;margin:12px 0}.actions{display:flex;gap:8px;justify-content:flex-end}.actions button{padding:10px 14px;border-radius:9px;border:0;font-weight:650}.save{background:linear-gradient(90deg,#b94cff,#19dff0);color:#080511}.cancel{background:#344258;color:white}.delete{background:#793b58;color:white;margin-right:auto}
+@media(max-width:370px){.days{gap:8px}.day{padding:10px;gap:9px;font-size:15px}.muscle-icon{width:36px;height:36px;flex-basis:36px}}
 </style>
 </head>
 <body>
-<header><h1>Workout Log</h1><div class="sub">Your last selected training day is saved automatically.</div></header>
+<header><img class="brandmark" src="icon-192.png" alt="App logo"><div><h1>My Workouts</h1><div class="sub">Select a muscle group</div></div></header>
 <main>
   <nav class="days" id="days"></nav>
   <h2 id="dayTitle"></h2>
@@ -58,8 +46,8 @@ if(!Number.isInteger(state.selected)||state.selected<0||state.selected>5)state.s
 function persist(){localStorage.setItem(KEY,JSON.stringify(state))}
 function render(){
  const nav=document.getElementById('days');nav.innerHTML='';
- state.days.forEach((d,i)=>{let b=document.createElement('button');b.className='day'+(state.selected===i?' active':'');b.textContent='Day '+(i+1);b.onclick=()=>{state.selected=i;persist();render()};nav.appendChild(b)});
- const d=state.days[state.selected];document.getElementById('dayTitle').textContent=d.title;
+ state.days.forEach((d,i)=>{let b=document.createElement('button');b.className='day'+(state.selected===i?' active':'');const icons=['💪','🏋️','🦵','💪','🔱','⚡'];const labels=['Biceps','Chest','Legs','Triceps','Back','Shoulders'];const icon=document.createElement('span');icon.className='muscle-icon';icon.textContent=icons[i];const label=document.createElement('span');label.className='day-label';label.textContent=labels[i];const arrow=document.createElement('span');arrow.className='day-arrow';arrow.textContent='›';b.append(icon,label,arrow);b.onclick=()=>{state.selected=i;persist();render()};nav.appendChild(b)});
+ const d=state.days[state.selected];document.getElementById('dayTitle').textContent=d.title.replace(/^Day \d+ · /,'');
  const list=document.getElementById('list');list.innerHTML='';
  d.items.forEach((it,i)=>{
   const card=document.createElement('article');card.className='exercise';
